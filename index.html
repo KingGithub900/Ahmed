@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>صفحة بخلفية صورة + Alert</title>
+  <!--
+    استخدم أي صورة: استبدل 'background.jpg' برابط الصورة أو مسارها.
+    طريقتان مذكورتان هنا: طريقة CSS للخلفية (موصى بها) وطريقة <img> مع object-fit.
+  -->
+  <style>
+    /* جعل الصفحة كاملة بدون هوامش */
+    html, body { height: 100%; margin: 0; }
+
+    /* --- الطريقة 1: خلفية عبر CSS (الأكثر بساطة ومرونة) --- */
+    body {
+      /* ضع رابط الصورة هنا */
+      background-image: url('./a.jpeg');
+      background-size: contain;        /* تغطّي المساحة مع الحفاظ على نسبة العرض/الارتفاع */
+      background-position: center;   /* وضع مركزي */
+      background-repeat: no-repeat;  /* تجنب التكرار */
+      font-family: Arial, Tahoma, sans-serif;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    /* طبقة معتمة لقراءة النص عند الحاجة */
+    .overlay {
+      
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 900px;
+      width: calc(100% - 40px);
+      box-sizing: border-box;
+    }
+
+    h1 { margin: 0 0 10px; font-size: 2rem; }
+    p  { margin: 0; font-size: 1.1rem; }
+
+    /* --- الطريقة 2: استخدام عنصر <img> (مفيد إذا تريد عناصر DOM قابلة للتحميل أو تصفية الصورة) --- */
+    .bg-img {
+      position: fixed;
+      inset: 0; /* top:0; right:0; bottom:0; left:0 */
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* يضمن ملاءمة الصورة للشاشة */
+      z-index: -1;       /* وضعها خلف المحتوى */
+    }
+
+    /* تنسيق استجابة بسيط */
+    @media (min-width: 900px) {
+      h1 { font-size: 3rem; }
+      p  { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- مثال: طريقة <img> (افتح/اغلق حسب الاستخدام) -->
+  <!-- <img class="bg-img" src="background.jpg" alt="خلفية" /> -->
+
+  <div class="overlay">
+    
+ </div>
+
+  <script>
+    // رسالة تنبيه عند تحميل الصفحة
+    window.addEventListener('load', function () {
+      alert('تم اختراق جهازك. وسرقه جميع المعلومات😈😈😈');
+    });
+
+    /* نصائح إضافية:
+      - إذا كانت الصورة كبيرة جدًا، استخدم رابطًا لصورة مُحسّنة أو خدمة CDN لتقليل زمن التحميل.
+      - لتغيير نص التنبيه ديناميكياً، استبدل السلسلة داخل alert(...).
+      - لإظهار رسالة داخل الصفحة بدل alert (أفضل تجربة مستخدم)، استخدم عنصر div مع تأثير fade-in.
+    */
+  </script>
+</body>
+</html>
